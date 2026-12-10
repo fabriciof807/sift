@@ -1,0 +1,52 @@
+[package]
+name = "sift"
+version = "0.1.0"
+description = "Sift messy folders into clear names and categories — locally."
+authors = ["Sift contributors"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "sift_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+walkdir = "2"
+anyhow = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+blake3 = "1"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+kamadak-exif = "0.6"
+rusqlite = { version = "0.37", features = ["bundled"] }
+lofty = "0.22"
+pdf-extract = "0.10"
+zip = { version = "6", default-features = false, features = ["deflate"] }
+regex = "1"
+dirs = "6"
+url = "2"
+percent-encoding = "2"
+deunicode = "1"
+rayon = "1"
+
+[dev-dependencies]
+tempfile = "3"
+pretty_assertions = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
